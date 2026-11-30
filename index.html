@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Robot Belajar AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5fb;color:#1f2937;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#2563eb,#4383f5);color:white;padding:24px 22px 30px;border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{background:white;border-radius:22px;width:82px;height:82px;display:grid;place-items:center;font-size:43px;flex-shrink:0}
+h1{font-size:25px;margin:0 0 8px} header p{margin:0;color:#dbeafe;font-size:17px}
+main{max-width:850px;margin:28px auto;padding:0 16px}
+.panel{background:white;border-radius:28px;padding:24px;margin-bottom:22px;box-shadow:0 12px 35px rgba(28,53,96,.05)}
+h2{font-size:22px;margin:0 0 18px}
+.menus{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu{border:1px solid #e5e7eb;border-radius:24px;padding:20px;cursor:pointer;transition:.15s;background:#fff}
+.menu:hover,.menu.selected{border-color:#93c5fd;box-shadow:0 0 0 2px #dbeafe}
+.emoji{font-size:34px;margin-bottom:8px}.menu strong{display:block;font-size:20px}.menu small{display:block;color:#6b7280;font-size:16px;margin-top:3px}
+label{font-weight:650;display:block;margin:18px 0 9px}
+select,textarea{width:100%;border:1px solid #e5e7eb;border-radius:18px;padding:15px 16px;background:white;color:#1f2937;font:inherit;font-size:17px}
+textarea{height:170px;resize:vertical;border:2px solid #222;margin-top:0}
+button{font:inherit;cursor:pointer;border-radius:18px;padding:14px 16px;border:1px solid #e5e7eb;background:white;font-size:17px}
+.primary{width:100%;margin-top:18px;background:#2563eb;color:white;border:0;font-weight:700;font-size:19px;padding:18px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.note{font-size:14px;color:#6b7280;line-height:1.55;margin-top:18px}
+.samaran{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.samaran p{color:#6b7280;margin:4px 0 0}
+.switch{width:25px;height:25px;accent-color:#2563eb}
+#result{display:none;margin-top:16px;background:#eff6ff;border-radius:16px;padding:16px;white-space:pre-wrap;line-height:1.5}
+.blurred .blur-target{filter:blur(9px);user-select:none}
+footer{text-align:center;color:#778195;padding:18px 0 35px}
+@media(max-width:560px){.menus{gap:10px}.menu{padding:16px}.menu strong{font-size:18px}.panel{padding:20px}header{padding:22px 20px 28px}.logo{width:76px;height:76px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">🤖</div>
+    <div><h1>Robot Belajar AI</h1><p>Teman belajar untuk memahami soal</p></div>
+  </div>
+</header>
+<main>
+  <section class="panel blur-target">
+    <h2>Menu utama</h2>
+    <div class="menus">
+      <div class="menu selected" data-mode="Bantu soal"><div class="emoji">✨</div><strong>Bantu soal</strong><small>Bahas soal bersama</small></div>
+      <div class="menu" data-mode="Langkah jawaban"><div class="emoji">✍️</div><strong>Langkah jawaban</strong><small>Susun penjelasan</small></div>
+      <div class="menu" data-mode="Mode belajar"><div class="emoji">🎯</div><strong>Mode belajar</strong><small>Petunjuk bertahap</small></div>
+      <div class="menu" data-mode="Latihan soal"><div class="emoji">📚</div><strong>Latihan soal</strong><small>Siapkan latihan</small></div>
+    </div>
+  </section>
+  <section class="panel blur-target">
+    <label for="subject" style="margin-top:0">Mata pelajaran</label>
+    <select id="subject">
+      <option>Matematika</option><option>Bahasa Indonesia</option><option>Bahasa Inggris</option>
+      <option>IPA</option><option>IPS</option><option>Pendidikan Agama</option>
+      <option>PPKn</option><option>Seni Budaya</option><option>Informatika</option><option>Pelajaran lainnya</option>
+    </select>
+    <label for="style">Cara bantuan</label>
+    <select id="style">
+      <option>Jelaskan dan bantu memahami</option><option>Berikan petunjuk dahulu</option>
+      <option>Susun langkah-langkah</option><option>Periksa jawaban saya</option>
+      <option>Buat latihan serupa</option>
+    </select>
+    <label for="question">Tuliskan soal atau materi</label>
+    <textarea id="question" placeholder="Ketik soal di sini..."></textarea>
+    <button class="primary" id="prepare">✨ Siapkan bantuan belajar</button>
+    <div class="actions">
+      <button id="copy">Salin prompt</button>
+      <button id="open">Buka ChatGPT ↗</button>
+    </div>
+    <div id="result"></div>
+    <p class="note">Aplikasi ini tidak terhubung ke mesin AI secara langsung. Tombol di atas menyusun prompt belajar yang bisa disalin atau dibuka di ChatGPT untuk mendapatkan bantuan AI.</p>
+  </section>
+  <section class="panel samaran">
+    <div><strong style="font-size:20px">Mode samaran</strong><p>Buramkan isi dan hasil di layar</p></div>
+    <input class="switch" id="blur" type="checkbox" aria-label="Mode samaran">
+  </section>
+</main>
+<footer>Robot Belajar AI • dibuat untuk membantu belajar</footer>
+<script>
+let mode="Bantu soal",promptText="";
+document.querySelectorAll(".menu").forEach(el=>el.addEventListener("click",()=>{
+ document.querySelectorAll(".menu").forEach(x=>x.classList.remove("selected"));
+ el.classList.add("selected");mode=el.dataset.mode;
+}));
+function buildPrompt(){
+ const subject=document.getElementById("subject").value;
+ const style=document.getElementById("style").value;
+ const question=document.getElementById("question").value.trim();
+ if(!question){alert("Silakan tulis soal atau materi terlebih dahulu.");return ""}
+ let instructions={
+ "Bantu soal":"Bantu saya memahami soal ini. Jelaskan konsepnya dengan bahasa sederhana, kemudian bantu saya menyelesaikannya.",
+ "Langkah jawaban":"Susun penjelasan dan langkah penyelesaian yang runtut, serta jelaskan alasan tiap langkah.",
+ "Mode belajar":"Bimbing saya dengan petunjuk bertahap. Beri satu petunjuk pada satu waktu dan ajak saya mencoba.",
+ "Latihan soal":"Buat beberapa latihan soal sejenis dengan tingkat kesulitan yang sesuai, disertai pembahasan setelah saya mencoba."
+ };
+ return "Saya sedang belajar "+subject+". "+instructions[mode]+" Cara bantuan: "+style+".\\n\\nSoal atau materi:\\n"+question;
+}
+document.getElementById("prepare").addEventListener("click",()=>{
+ promptText=buildPrompt();if(!promptText)return;
+ const r=document.getElementById("result");r.style.display="block";r.textContent=promptText;
+});
+document.getElementById("copy").addEventListener("click",async()=>{
+ if(!promptText)promptText=buildPrompt();if(!promptText)return;
+ try{await navigator.clipboard.writeText(promptText);alert("Prompt berhasil disalin!");}
+ catch(e){const ta=document.createElement("textarea");ta.value=promptText;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("Prompt disalin.");}
+});
+document.getElementById("open").addEventListener("click",()=>{
+ if(!promptText)promptText=buildPrompt();if(!promptText)return;
+ window.open("https://chatgpt.com/","_blank");
+});
+document.getElementById("blur").addEventListener("change",e=>document.body.classList.toggle("blurred",e.target.checked));
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
+</body>
+</html>
